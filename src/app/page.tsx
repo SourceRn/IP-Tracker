@@ -34,12 +34,8 @@ export default function Home() {
   // Funcion para llamar API
   const fetchIpData = async(ipAddress = '') => {
     try {
-      const apiKey = process.env.NEXT_PUBLIC_IPIFY_KEY;
-      // Si ipAddress esta vacio, la API devuelve la IP del usuario automaticamente
-      const res = await fetch(
-        `https://geo.ipify.org/api/v2/country,city?apiKey=${apiKey}&ipAddress=${ipAddress}`
-      );
-
+      
+const res = await fetch(`/api/ip?ip=${ipAddress}`);
       if (!res.ok) throw new Error('Error al obtener datos');
 
       const jsonData = await res.json();
